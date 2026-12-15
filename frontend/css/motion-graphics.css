@@ -1,0 +1,460 @@
+/* Code Cup Coffee — Motion Graphics & Video Styles */
+
+/* 1. Full-Width Edge-to-Edge Hero Background Video */
+.hero-video-section {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  max-height: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #120e0b;
+  color: #FAF7F2;
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .hero-video-section {
+    min-height: 640px;
+  }
+}
+
+.hero-video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.5s ease;
+}
+
+/* Dark transparent luxury vignette overlay for text legibility */
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 11, 8, 0.74) 0%,
+    rgba(18, 28, 16, 0.68) 50%,
+    rgba(14, 11, 8, 0.88) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-video-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1140px;
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .hero-video-container {
+    padding: 4.5rem 2rem;
+  }
+}
+
+/* Staggered entrance animations */
+.hero-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  color: #eeddc5;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-badge-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+  animation: pulseGreen 2s infinite;
+}
+
+.hero-video-title {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  max-width: 780px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@media (min-width: 640px) {
+  .hero-video-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-video-title {
+    font-size: 4.25rem;
+  }
+}
+
+.hero-video-desc {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #f1ebd8;
+  max-width: 620px;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-video-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.btn-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #2a4c24 0%, #1c3318 100%);
+  color: #ffffff;
+  border: 1.5px solid #4a7541;
+  padding: 0.85rem 1.75rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-hero-primary:hover {
+  background: linear-gradient(135deg, #345c2c 0%, #223e1f 100%);
+  border-color: #639c57;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+}
+
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 0.85rem 1.75rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hero-video-pillars {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.825rem;
+  color: #dfd8cd;
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.hero-pillar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.hero-pillar-sep {
+  opacity: 0.4;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Motion Video Card Styles (Section A, B, C, D) */
+.motion-section-wrapper {
+  margin: 3.5rem 0;
+}
+
+.motion-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .motion-grid-2col {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.motion-video-container {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(28, 22, 12, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  background-color: #181410;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(220, 210, 195, 0.7);
+}
+
+.motion-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.motion-video-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(24, 45, 24, 0.85);
+  color: #FAF7F2;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.motion-video-pause-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: rgba(18, 14, 11, 0.75);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.motion-video-pause-btn:hover {
+  background: rgba(34, 57, 29, 0.9);
+  transform: scale(1.08);
+}
+
+/* Feature Content Details */
+.motion-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-forest);
+  margin-bottom: 0.5rem;
+}
+
+.motion-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-espresso);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .motion-title {
+    font-size: 2.35rem;
+  }
+}
+
+.motion-desc {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: var(--color-espresso-muted);
+  margin-bottom: 1.5rem;
+}
+
+.motion-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.5rem;
+}
+
+.motion-metric-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.motion-metric-value {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-forest);
+}
+
+.motion-metric-label {
+  font-size: 0.7rem;
+  color: var(--color-espresso-light);
+  margin-top: 0.15rem;
+  font-weight: 500;
+}
+
+/* Section B: Our Coffee Grid with dual video display */
+.our-coffee-banner {
+  background: linear-gradient(135deg, #182d18 0%, #24441f 100%);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  color: #FAF7F2;
+  margin: 4rem 0;
+  box-shadow: 0 16px 36px rgba(24, 45, 24, 0.2);
+}
+
+.our-coffee-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .our-coffee-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* Section D: About Coffee Shop Roastery Ambience */
+.shop-ambience-section {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  margin: 4rem 0;
+  background-color: #120e0b;
+}
+
+.shop-ambience-video {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.shop-ambience-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(18, 14, 11, 0.88) 0%,
+    rgba(18, 14, 11, 0.7) 50%,
+    rgba(18, 14, 11, 0.4) 100%
+  );
+  display: flex;
+  align-items: center;
+  padding: 2.5rem;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .shop-ambience-overlay {
+    padding: 4rem;
+  }
+}
+
+.shop-ambience-card {
+  max-width: 520px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-bg,
+  .motion-video-element,
+  .shop-ambience-video {
+    display: none !important;
+  }
+  .hero-video-section,
+  .motion-video-container,
+  .shop-ambience-section {
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  .hero-video-section {
+    background-image: url('/videos/posters/hero-coffee-pour-poster.jpg') !important;
+  }
+  .motion-video-container {
+    background-image: url('/videos/posters/coffee-experience-espresso-poster.jpg') !important;
+  }
+  .shop-ambience-section {
+    background-image: url('/videos/posters/coffee-shop-ambience-poster.jpg') !important;
+  }
+  .hero-video-badge,
+  .hero-video-title,
+  .hero-video-desc,
+  .hero-video-actions,
+  .hero-video-pillars {
+    animation: none !important;
+  }
+}

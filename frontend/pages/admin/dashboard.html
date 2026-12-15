@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('ccc_theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Code Cup Coffee</title>
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/business-analytics.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+    <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_ZW5nYWdpbmctZGFuZS00NTguY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+  <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@clerk/ui@latest/dist/ui.browser.js"></script>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin-workspace.css">
+</head>
+<body class="business-dashboard">
+  <div class="admin-layout">
+    <header class="admin-site-header">
+      <div class="admin-header-bar">
+        <div class="admin-brand-wrapper">
+          <a href="./dashboard.html" class="admin-brand" aria-label="Code Cup Coffee admin overview">
+            <img class="brand-logo" src="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg" width="36" height="36" alt="">
+            <span>Code Cup <small>Admin</small></span>
+          </a>
+        </div>
+        <nav class="admin-nav" id="admin-navigation" aria-label="Admin navigation">
+          <a href="./dashboard.html" class="admin-nav-item active" aria-current="page">Overview</a>
+          <a href="./products.html" class="admin-nav-item">Products</a>
+          <a href="./orders.html" class="admin-nav-item">Kitchen orders</a>
+          <a href="./inventory.html" class="admin-nav-item">Inventory</a>
+          <a href="../../index.html" class="admin-nav-item admin-store-link">Back to shop</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Admin Content Area -->
+    <main class="admin-content">
+      <div class="admin-header">
+        <div class="admin-page-intro">
+          <h1 class="admin-title" id="business-heading">Business Analytics</h1>
+          <p class="admin-description">Review sales, recent orders, and store operations.</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-dashboard-refresh">Refresh dashboard</button>
+          <div id="admin-user-profile"></div>
+        </div>
+      </div>
+
+      <section class="business-analytics" id="business-analytics" aria-labelledby="business-heading">
+        <div class="analytics-filters">
+          <label>Sales period
+            <select id="analytics-range" class="form-input">
+              <option value="today">Today</option>
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="3m">Last 3 months</option>
+              <option value="year">This year</option>
+            </select>
+          </label>
+          <label>Compare with
+            <select id="analytics-comparison" class="form-input">
+              <option value="previous">Previous period</option>
+              <option value="year-ago">Same period last year</option>
+            </select>
+          </label>
+          <label>Product category
+            <select id="analytics-category" class="form-input"><option value="">All categories</option></select>
+          </label>
+          <label>Search products
+            <input id="analytics-search" class="form-input" type="search" maxlength="100" placeholder="Search menu products">
+          </label>
+        </div>
+
+        <div class="analytics-feedback" id="analytics-feedback" role="status" aria-live="polite"></div>
+        <button type="button" class="btn btn-secondary analytics-retry" id="analytics-retry" hidden>Retry analytics</button>
+        <div id="analytics-results" hidden>
+          <div class="analytics-kpis" id="analytics-kpis"></div>
+          <p class="analytics-cost-note" id="analytics-cost-note" hidden></p>
+        </div>
+
+        <section class="admin-table-card" aria-labelledby="recent-orders-title">
+          <div class="admin-table-header">
+            <div>
+              <h2 id="recent-orders-title" style="font-size:1rem;font-weight:700;color:var(--color-espresso);">Recent orders</h2>
+              <p class="analytics-feedback" id="recent-orders-feedback" role="status"></p>
+            </div>
+            <a href="./orders.html" class="btn btn-secondary btn-sm">View kitchen orders</a>
+          </div>
+          <form id="recent-orders-search" class="analytics-panel-header">
+            <label class="analytics-field">Find by order number
+              <input name="orderNumber" type="search" maxlength="50" class="form-input" placeholder="CCC-…">
+            </label>
+            <button type="submit" class="btn btn-secondary btn-sm">Find order</button>
+          </form>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-tbody"><tr><td colspan="5">Loading recent orders…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="analytics-details" hidden>
+          <section class="analytics-panel" aria-labelledby="analytics-trend-title">
+            <div class="analytics-panel-header">
+              <div>
+                <h2 id="analytics-trend-title">Revenue and gross profit</h2>
+                <p id="analytics-trend-period"></p>
+              </div>
+              <ul class="analytics-legend" id="analytics-legend" aria-label="Chart series"></ul>
+            </div>
+            <p class="analytics-empty" id="analytics-trend-empty" hidden>No verified sales for this selection.</p>
+            <div class="analytics-chart" id="analytics-chart">
+              <canvas id="analytics-trend" role="img" aria-label="Revenue, product cost, and gross profit over time"></canvas>
+            </div>
+            <details class="analytics-chart-data" id="analytics-chart-data">
+              <summary>View chart values</summary>
+              <div class="analytics-table-scroll" tabindex="0" role="region" aria-label="Revenue trend values">
+                <table class="analytics-table">
+                  <thead><tr><th scope="col">Period</th><th scope="col">Revenue</th><th scope="col">Product cost</th><th scope="col">Gross profit</th></tr></thead>
+                  <tbody id="analytics-trend-values"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <section class="analytics-panel" aria-labelledby="analytics-comparison-title">
+            <div class="analytics-panel-header">
+              <div><h2 id="analytics-comparison-title">Period comparison</h2><p id="analytics-comparison-period"></p></div>
+            </div>
+            <div class="analytics-comparison" id="analytics-comparison-values"></div>
+          </section>
+
+          <section class="analytics-panel" aria-labelledby="analytics-ranking-title">
+            <div class="analytics-panel-header">
+              <div><h2 id="analytics-ranking-title">Product performance</h2><p>Up to eight products in this selection.</p></div>
+              <label class="analytics-field">Rank by
+                <select id="analytics-ranking" class="form-input">
+                  <option value="units">Best sellers</option>
+                  <option value="units-ascending">Lowest sales volume</option>
+                  <option value="revenue">Highest revenue</option>
+                  <option value="profit">Highest gross profit</option>
+                  <option value="profit-ascending">Lowest gross profit</option>
+                </select>
+              </label>
+            </div>
+            <div id="analytics-ranking-values"></div>
+          </section>
+
+          <section class="analytics-panel" aria-labelledby="analytics-products-title">
+            <div class="analytics-panel-header">
+              <div><h2 id="analytics-products-title">Product profitability</h2><p>Unit prices and costs are weighted by units sold.</p></div>
+              <label class="analytics-field">Sort by
+                <select id="analytics-sort" class="form-input">
+                  <option value="revenue">Highest revenue</option>
+                  <option value="profit">Highest gross profit</option>
+                  <option value="profit-ascending">Lowest gross profit</option>
+                  <option value="units">Highest sales volume</option>
+                  <option value="units-ascending">Lowest sales volume</option>
+                </select>
+              </label>
+            </div>
+            <p class="analytics-empty" id="analytics-products-empty" hidden>No products match these filters.</p>
+            <div class="analytics-table-scroll" tabindex="0" role="region" aria-label="Product profitability">
+              <table class="analytics-table analytics-product-table">
+                <thead><tr>
+                  <th scope="col">Product</th><th scope="col">Units sold</th><th scope="col">Selling price</th>
+                  <th scope="col">Unit cost</th><th scope="col">Revenue</th><th scope="col">Total cost</th>
+                  <th scope="col">Gross profit</th><th scope="col">Margin</th><th scope="col">Status</th>
+                </tr></thead>
+                <tbody id="analytics-product-values"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <details class="analytics-methodology">
+          <summary>About these metrics</summary>
+          <p>USD sales are shown by confirmation time in Phnom Penh. Revenue excludes sales tax and includes order discounts. Cancelled orders and fully refunded payments are excluded. The system records full refunds but has no partial-refund amount.</p>
+          <p>Gross profit subtracts recorded product cost. Operating expenses are outside this calculation. Product margins below 10% are marked low margin.</p>
+        </details>
+      </section>
+
+      <section class="analytics-panel" aria-labelledby="analytics-operations-title">
+        <div class="analytics-panel-header">
+          <div><h2 id="analytics-operations-title">Store operations</h2><p>Current kitchen workload and inventory alerts. AI activity is all time.</p></div>
+        </div>
+        <div class="analytics-comparison" id="analytics-operations"><p class="analytics-empty">Loading store operations...</p></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Admin Controller (Vanilla ES Module) -->
+  <script type="module" src="../../js/pages/adminDashboard.js"></script>
+</body>
+</html>

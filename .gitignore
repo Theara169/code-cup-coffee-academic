@@ -1,0 +1,157 @@
+# ==============================================================================
+# Code Cup Coffee — Production Git Ignore Policy
+# Prevents committing secrets, dependencies, large media, and runtime artifacts
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment & Secrets (CRITICAL: Never commit credentials to GitHub)
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+*.env
+**/.env
+**/.env.*
+# Whitelist example environment templates
+!.env.example
+!.env.production.example
+!frontend/.env.example
+
+# Cryptographic Keys, Certs & Private PEM files
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+*.rsa
+id_rsa
+id_rsa.pub
+
+# ------------------------------------------------------------------------------
+# 2. Dependencies & Package Managers
+# ------------------------------------------------------------------------------
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+ai-service/node_modules/
+.pnp
+.pnp.js
+
+# ------------------------------------------------------------------------------
+# 3. Scratch, Experimental & Development Scripts
+# ------------------------------------------------------------------------------
+scratch/
+chrome_profile/
+.user_uploaded/
+.system_generated/
+.gemini/
+
+# ------------------------------------------------------------------------------
+# 4. Large Media, Videos & Raw Graphic Dumps
+# (Prevents bloating GitHub repository size; CDN URLs are used instead)
+# ------------------------------------------------------------------------------
+*.mp4
+*.mov
+*.avi
+*.wmv
+*.mkv
+*.webm
+
+# Root design mockups & large documentation screenshots
+/*.png
+/*.jpg
+/*.jpeg
+Code Cup Coffee *.png
+architecture.png
+mermaid-diagram*.png
+
+# ------------------------------------------------------------------------------
+# 5. Logs, Diagnostics & Process Dumps
+# ------------------------------------------------------------------------------
+logs/
+backend/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------------------------------------------
+# 6. Databases, Backups & Volatile Storage
+# ------------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.rdb
+dump.rdb
+data/postgres/
+data/mongo/
+data/redis/
+
+# ------------------------------------------------------------------------------
+# 7. Python & AI-Service Artifacts
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Virtual Environments
+.env/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------------------------------------------------------------
+# 8. Build Outputs & Coverage Reports
+# ------------------------------------------------------------------------------
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+.turbo/
+.cache/
+.parcel-cache/
+
+# ------------------------------------------------------------------------------
+# 9. Operating System & Editor / IDE Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+
+# Linux
+*~
+
+# IDEs & Code Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace

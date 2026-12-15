@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Cup Coffee — Good coffee. Ready for pickup.</title>
+  <meta name="description" content="Artisanal specialty coffee roasted in Cambodia with intelligent AI Barista assistant and instant ABA PayWay KHQR pickup.">
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+
+  <!-- Instant Anti-Flicker Theme Initializer -->
+  <script>
+    (function() {
+      try {
+        var stored = localStorage.getItem('ccc_theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Design System & Component Styles -->
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+
+  <!-- Official Clerk JavaScript Browser SDK with UI Components -->
+    <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_ZW5nYWdpbmctZGFuZS00NTguY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+  <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@clerk/ui@latest/dist/ui.browser.js"></script>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/storefront.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header id="navbar-mount" class="site-header"></header>
+
+  <!-- Main Storefront Body -->
+  <main class="store-home">
+    <section class="store-hero" aria-labelledby="store-hero-heading">
+      <img class="store-hero-photo" src="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795748068/727268061_27863648619919838_4882335110548480018_n.jpg" alt="Code Cup Coffee storefront with its illuminated sign and glass entrance" width="1448" height="1086" fetchpriority="high">
+      <div class="container store-hero-copy">
+        <p class="brand-eyebrow">Code Cup Coffee · Phnom Penh</p>
+        <h1 id="store-hero-heading">
+          <span class="store-hero-phrase">Good coffee.</span>
+          <span class="store-hero-phrase">Ready for pickup.</span>
+        </h1>
+        <p>Order an espresso, an iced coffee, or a pastry online and pick it up at the CADT coffee bar.</p>
+        <div class="brand-actions">
+          <a href="#explore-menu" class="btn btn-primary">Explore the menu</a>
+          <a href="/pages/orders.html" class="btn btn-secondary">Track an order</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container store-featured" id="featured-menu" aria-labelledby="featured-title" hidden>
+      <div class="store-section-header">
+        <h2 id="featured-title">Featured from the menu</h2>
+        <a href="/pages/products.html" class="btn btn-secondary">View full menu</a>
+      </div>
+      <div class="products-grid" id="featured-products"></div>
+    </section>
+
+    <section id="explore-menu" class="container store-menu" aria-labelledby="store-menu-title">
+      <div class="store-section-header">
+        <h2 id="store-menu-title">Explore the menu</h2>
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" aria-label="Search the menu" class="search-input" placeholder="Search drinks and pastries">
+          <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+      </div>
+
+      <div class="store-menu-controls brand-panel">
+        <div class="store-filter-group" role="group" aria-labelledby="store-category-label">
+          <p class="store-filter-label" id="store-category-label">Category</p>
+          <div class="category-pills" id="category-pills-container"></div>
+        </div>
+        <div class="store-filter-group" role="group" aria-labelledby="store-vibe-label">
+          <p class="store-filter-label" id="store-vibe-label">Browse by mood</p>
+          <div class="vibe-chips-list" id="vibe-chips">
+            <button type="button" class="vibe-chip active" data-vibe="all">Any mood</button>
+            <button type="button" class="vibe-chip" data-vibe="energy">Energy Kick</button>
+            <button type="button" class="vibe-chip" data-vibe="calm">Calm &amp; Smooth</button>
+            <button type="button" class="vibe-chip" data-vibe="sweet">Sweet Treat</button>
+            <button type="button" class="vibe-chip" data-vibe="bakery">Bakery</button>
+          </div>
+        </div>
+        <div class="store-menu-tools">
+          <div class="brand-actions" role="group" aria-label="Quick filters">
+            <button type="button" class="btn btn-secondary btn-sm" id="filter-popular">Featured only</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="filter-cold">Cold only</button>
+          </div>
+          <label class="store-menu-sort store-filter-label" for="sort-select">
+            Sort by
+            <select id="sort-select" class="form-input">
+              <option value="featured">Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+    <section class="container store-account-quick" id="user-lounge-mount"></section>
+    <div class="container store-story-wrap">
+      <section class="store-story" id="coffee-story" aria-labelledby="store-story-title">
+        <img src="/assets/videos/posters/latte-art-craft-poster.jpg" alt="A cup of coffee with latte art on a wooden table" width="480" height="720" loading="lazy">
+        <div class="store-story-copy">
+          <p class="brand-eyebrow">The coffee bar</p>
+          <h2 id="store-story-title">Made to order at CADT</h2>
+          <p>Choose your drink and available options, then follow its progress from payment to pickup.</p>
+          <a href="/pages/products.html" class="btn btn-primary">Browse the menu</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="footer-mount" class="site-footer"></footer>
+
+  <!-- Application Entry Point (Vanilla ES Module) -->
+  <script type="module" src="/js/pages/home.js"></script>
+</body>
+</html>

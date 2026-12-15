@@ -1,0 +1,181 @@
+/**
+ * Code Cup Coffee (Academic Edition) — Default Seed Data
+ * Mirrors the initial categories, products, variants, customization groups,
+ * and ingredients from backend/src/database/seeds/001_seed_initial_data.sql.
+ */
+
+export const DEFAULT_CATEGORIES = [
+  {
+    id: 'c0000000-0000-0000-0000-000000000001',
+    name: 'Espresso Classics',
+    slug: 'espresso-classics',
+    description: 'Rich, aromatic espresso-based hot and iced drinks',
+    display_order: 1,
+    is_active: true,
+  },
+  {
+    id: 'c0000000-0000-0000-0000-000000000002',
+    name: 'Cold Brew & Iced Coffee',
+    slug: 'cold-brew',
+    description: 'Slow-steeped, ultra-smooth cold brews and refreshing iced signatures',
+    display_order: 2,
+    is_active: true,
+  },
+  {
+    id: 'c0000000-0000-0000-0000-000000000003',
+    name: 'Signature Lattes',
+    slug: 'signature-lattes',
+    description: 'Handcrafted flavored lattes infused with premium syrups',
+    display_order: 3,
+    is_active: true,
+  },
+  {
+    id: 'c0000000-0000-0000-0000-000000000004',
+    name: 'Artisan Bakery',
+    slug: 'artisan-bakery',
+    description: 'Freshly baked croissants, cookies, and pastries',
+    display_order: 4,
+    is_active: true,
+  },
+];
+
+export const DEFAULT_PRODUCTS = [
+  {
+    id: 'd0000000-0000-0000-0000-000000000001',
+    category_id: 'c0000000-0000-0000-0000-000000000001',
+    category_name: 'Espresso Classics',
+    category_slug: 'espresso-classics',
+    name: 'Code Cup Caffe Latte',
+    slug: 'caffe-latte',
+    description: 'Balanced double shot of espresso with silky steamed milk and a light foam layer',
+    image_url: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80',
+    base_price: 2.75,
+    is_featured: true,
+    is_available: true,
+    variants: [
+      { id: 'e0000000-0000-0000-0000-000000000001', product_id: 'd0000000-0000-0000-0000-000000000001', name: 'Medium Hot Latte', size: 'Medium', temperature: 'Hot', price_adjustment: 0.0, sku: 'LATTE-HOT-M', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000002', product_id: 'd0000000-0000-0000-0000-000000000001', name: 'Large Hot Latte', size: 'Large', temperature: 'Hot', price_adjustment: 0.5, sku: 'LATTE-HOT-L', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000003', product_id: 'd0000000-0000-0000-0000-000000000001', name: 'Medium Iced Latte', size: 'Medium', temperature: 'Iced', price_adjustment: 0.25, sku: 'LATTE-ICE-M', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000004', product_id: 'd0000000-0000-0000-0000-000000000001', name: 'Large Iced Latte', size: 'Large', temperature: 'Iced', price_adjustment: 0.75, sku: 'LATTE-ICE-L', is_available: true },
+    ],
+    customizations: [
+      {
+        id: 'f0000000-0000-0000-0000-000000000001',
+        name: 'Sugar Level',
+        type: 'single_select',
+        is_required: true,
+        options: [
+          { name: '100% Normal Sugar', price: 0.0 },
+          { name: '70% Less Sweet', price: 0.0 },
+          { name: '50% Half Sugar', price: 0.0 },
+          { name: '0% No Sugar', price: 0.0 },
+        ],
+      },
+      {
+        id: 'f0000000-0000-0000-0000-000000000002',
+        name: 'Milk Option',
+        type: 'single_select',
+        is_required: true,
+        options: [
+          { name: 'Whole Milk', price: 0.0 },
+          { name: 'Oat Milk (Barista Blend)', price: 0.75 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'd0000000-0000-0000-0000-000000000002',
+    category_id: 'c0000000-0000-0000-0000-000000000001',
+    category_name: 'Espresso Classics',
+    category_slug: 'espresso-classics',
+    name: 'Americano',
+    slug: 'americano',
+    description: 'Pure espresso diluted with hot water or poured over ice for clean, deep coffee notes',
+    image_url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    base_price: 2.0,
+    is_featured: true,
+    is_available: true,
+    variants: [
+      { id: 'e0000000-0000-0000-0000-000000000005', product_id: 'd0000000-0000-0000-0000-000000000002', name: 'Medium Hot Americano', size: 'Medium', temperature: 'Hot', price_adjustment: 0.0, sku: 'AME-HOT-M', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000006', product_id: 'd0000000-0000-0000-0000-000000000002', name: 'Large Iced Americano', size: 'Large', temperature: 'Iced', price_adjustment: 0.5, sku: 'AME-ICE-L', is_available: true },
+    ],
+    customizations: [],
+  },
+  {
+    id: 'd0000000-0000-0000-0000-000000000003',
+    category_id: 'c0000000-0000-0000-0000-000000000002',
+    category_name: 'Cold Brew & Iced Coffee',
+    category_slug: 'cold-brew',
+    name: 'Nitro Cold Brew',
+    slug: 'nitro-cold-brew',
+    description: 'Slow steeped for 20 hours and infused with nitrogen for a velvety, creamy cascade',
+    image_url: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+    base_price: 3.25,
+    is_featured: true,
+    is_available: true,
+    variants: [
+      { id: 'e0000000-0000-0000-0000-000000000008', product_id: 'd0000000-0000-0000-0000-000000000003', name: 'Medium Iced Nitro Cold Brew', size: 'Medium', temperature: 'Iced', price_adjustment: 0.0, sku: 'NITRO-ICE-M', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000009', product_id: 'd0000000-0000-0000-0000-000000000003', name: 'Large Iced Nitro Cold Brew', size: 'Large', temperature: 'Iced', price_adjustment: 0.5, sku: 'NITRO-ICE-L', is_available: true },
+    ],
+    customizations: [],
+  },
+  {
+    id: 'd0000000-0000-0000-0000-000000000004',
+    category_id: 'c0000000-0000-0000-0000-000000000003',
+    category_name: 'Signature Lattes',
+    category_slug: 'signature-lattes',
+    name: 'Salted Caramel Macchiato',
+    slug: 'salted-caramel-macchiato',
+    description: 'Freshly steamed milk with vanilla, marked with espresso and drizzled with caramel',
+    image_url: 'https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=800&q=80',
+    base_price: 3.5,
+    is_featured: true,
+    is_available: true,
+    variants: [
+      { id: 'e0000000-0000-0000-0000-000000000010', product_id: 'd0000000-0000-0000-0000-000000000004', name: 'Medium Hot Caramel Macchiato', size: 'Medium', temperature: 'Hot', price_adjustment: 0.0, sku: 'MAC-HOT-M', is_available: true },
+      { id: 'e0000000-0000-0000-0000-000000000007', product_id: 'd0000000-0000-0000-0000-000000000004', name: 'Large Iced Caramel Macchiato', size: 'Large', temperature: 'Iced', price_adjustment: 0.5, sku: 'MAC-ICE-L', is_available: true },
+    ],
+    customizations: [
+      {
+        id: 'f0000000-0000-0000-0000-000000000003',
+        name: 'Extra Espresso Shot',
+        type: 'single_select',
+        is_required: false,
+        options: [
+          { name: 'Standard (Double Shot)', price: 0.0 },
+          { name: 'Extra Single Shot', price: 0.5 },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'd0000000-0000-0000-0000-000000000005',
+    category_id: 'c0000000-0000-0000-0000-000000000004',
+    category_name: 'Artisan Bakery',
+    category_slug: 'artisan-bakery',
+    name: 'Butter Croissant',
+    slug: 'butter-croissant',
+    description: 'Flaky, golden Parisian-style butter pastry baked fresh daily',
+    image_url: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+    base_price: 1.8,
+    is_featured: false,
+    is_available: true,
+    variants: [
+      { id: 'e0000000-0000-0000-0000-000000000011', product_id: 'd0000000-0000-0000-0000-000000000005', name: 'Standard Butter Croissant', size: 'Standard', temperature: 'N/A', price_adjustment: 0.0, sku: 'BAK-CRO-S', is_available: true },
+    ],
+    customizations: [],
+  },
+];
+
+export const DEFAULT_INGREDIENTS = [
+  { id: 'b0000000-0000-0000-0000-000000000001', name: 'Signature Espresso Beans', unit: 'g', current_stock: 15000, minimum_threshold: 2000, cost_per_unit: 0.025 },
+  { id: 'b0000000-0000-0000-0000-000000000002', name: 'Cold Brew Blend Beans', unit: 'g', current_stock: 10000, minimum_threshold: 1500, cost_per_unit: 0.022 },
+  { id: 'b0000000-0000-0000-0000-000000000003', name: 'Fresh Whole Milk', unit: 'ml', current_stock: 25000, minimum_threshold: 5000, cost_per_unit: 0.002 },
+  { id: 'b0000000-0000-0000-0000-000000000004', name: 'Oat Milk Barista Edition', unit: 'ml', current_stock: 12000, minimum_threshold: 3000, cost_per_unit: 0.0045 },
+  { id: 'b0000000-0000-0000-0000-000000000005', name: 'Artisan Caramel Sauce', unit: 'ml', current_stock: 3000, minimum_threshold: 500, cost_per_unit: 0.008 },
+  { id: 'b0000000-0000-0000-0000-000000000006', name: 'Madagascar Vanilla Syrup', unit: 'ml', current_stock: 3000, minimum_threshold: 500, cost_per_unit: 0.007 },
+  { id: 'b0000000-0000-0000-0000-000000000007', name: 'Brown Cane Sugar Syrup', unit: 'ml', current_stock: 5000, minimum_threshold: 800, cost_per_unit: 0.003 },
+  { id: 'b0000000-0000-0000-0000-000000000008', name: 'Paper Cup Small (8oz)', unit: 'pcs', current_stock: 1000, minimum_threshold: 200, cost_per_unit: 0.05 },
+  { id: 'b0000000-0000-0000-0000-000000000009', name: 'Paper Cup Medium (12oz)', unit: 'pcs', current_stock: 1500, minimum_threshold: 200, cost_per_unit: 0.06 },
+  { id: 'b0000000-0000-0000-0000-000000000010', name: 'Clear Plastic Cup Large (16oz)', unit: 'pcs', current_stock: 2000, minimum_threshold: 300, cost_per_unit: 0.07 },
+];

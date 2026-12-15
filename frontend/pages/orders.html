@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('ccc_theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking — Code Cup Coffee</title>
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_ZW5nYWdpbmctZGFuZS00NTguY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+  <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@clerk/ui@latest/dist/ui.browser.js"></script>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/storefront.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header id="navbar-mount" class="site-header"></header>
+
+  <main class="container" style="padding-top:3rem;padding-bottom:5rem;max-width:54rem;">
+    <div class="page-intro">
+      <h1>Your orders</h1>
+      <p>View your order history and check when your order is ready for pickup.</p>
+    </div>
+
+    <div id="orders-mount">
+      <!-- Populated dynamically via ordersPage.js -->
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="footer-mount" class="site-footer"></footer>
+
+  <!-- Entry Script -->
+  <script type="module" src="../js/pages/ordersPage.js"></script>
+</body>
+</html>

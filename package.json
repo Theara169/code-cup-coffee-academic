@@ -1,0 +1,18 @@
+{
+  "name": "code-cup-coffee",
+  "version": "1.0.0",
+  "description": "Code Cup Coffee - CADT Coffee Shop Platform",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "test": "npm test --prefix backend",
+    "check": "node scripts/verify-project.js",
+    "pre-push": "node scripts/verify-project.js && npm test --prefix backend",
+    "prepare-hooks": "git config core.hooksPath .githooks",
+    "db:migrate": "npm run db:migrate --prefix backend",
+    "db:seed": "npm run db:seed --prefix backend",
+    "db:orders": "npm run db:orders --prefix backend"
+  }
+}

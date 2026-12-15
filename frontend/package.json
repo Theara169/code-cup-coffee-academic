@@ -1,0 +1,7 @@
+{
+  "name": "code-cup-coffee-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Code Cup Coffee — Pure HTML5, Modern CSS3 & Vanilla ES-Module JavaScript Storefront & Admin Portal",
+  "type": "module"
+}

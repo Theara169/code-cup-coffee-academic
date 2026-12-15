@@ -1,0 +1,91 @@
+.status-page {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(.875rem, 4vw, 3rem);
+  background: #f1e8dd;
+  color: #29211d;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.status-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  width: min(100%, 64rem);
+  overflow: hidden;
+  border: 1px solid #e1d0bd;
+  border-radius: 1.5rem;
+  background: #fffaf3;
+  box-shadow: 0 1.5rem 4rem #432a151a;
+}
+
+.status-content { padding: clamp(1.5rem, 5vw, 4.5rem); }
+
+.status-brand {
+  color: #22391d;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.status-code {
+  margin: .25em 0 0;
+  color: #76503a;
+  font-family: var(--font-serif);
+  font-size: clamp(4.25rem, 11vw, 8rem);
+  line-height: 1;
+}
+
+.status-content h1 {
+  margin: .45rem 0 .8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4.5vw, 3rem);
+  line-height: 1.08;
+}
+
+.status-detail { max-width: 32ch; margin: 0; color: #605044; line-height: 1.6; }
+.status-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
+
+.status-actions a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.status-actions .status-primary { background: #22391d; color: #fffaf3; }
+.status-actions .status-primary:hover { background: #152913; }
+.status-actions .status-secondary { border-color: #ae927c; color: #553725; }
+.status-actions .status-secondary:hover { background: #f1e6db; }
+.status-page a:focus-visible { outline: 3px solid #79512c; outline-offset: 3px; }
+
+.status-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  background: #c8a383;
+}
+
+@media (max-width: 680px) {
+  .status-card { grid-template-columns: minmax(0, 1fr); }
+  .status-photo { height: clamp(7.5rem, 36vw, 12rem); }
+}
+
+@media (max-width: 360px) {
+  .status-actions a { width: 100%; }
+}

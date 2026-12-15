@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('ccc_theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Kitchen Display System (KDS) — Code Cup Admin</title>
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+    <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_ZW5nYWdpbmctZGFuZS00NTguY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+  <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@clerk/ui@latest/dist/ui.browser.js"></script>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/admin-workspace.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <header class="admin-site-header">
+      <div class="admin-header-bar">
+        <div class="admin-brand-wrapper">
+          <a href="./dashboard.html" class="admin-brand" aria-label="Code Cup Coffee admin overview">
+            <img class="brand-logo" src="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg" width="36" height="36" alt="">
+            <span>Code Cup <small>Admin</small></span>
+          </a>
+        </div>
+        <nav class="admin-nav" id="admin-navigation" aria-label="Admin navigation">
+          <a href="./dashboard.html" class="admin-nav-item">Overview</a>
+          <a href="./products.html" class="admin-nav-item">Products</a>
+          <a href="./orders.html" class="admin-nav-item active" aria-current="page">Kitchen orders</a>
+          <a href="./inventory.html" class="admin-nav-item">Inventory</a>
+          <a href="../../index.html" class="admin-nav-item admin-store-link">Back to shop</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+      <div class="admin-header">
+        <div class="admin-page-intro">
+          <h1 class="admin-title">Kitchen orders</h1>
+          <p class="admin-description">Manage paid pickup orders from preparation to handoff.</p>
+          <p id="active-ticket-count">Loading kitchen queue…</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-complete-all">
+            Complete loaded orders
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh-kds">
+            Refresh queue
+          </button>
+          <div id="admin-user-profile"></div>
+        </div>
+      </div>
+
+      <form class="admin-toolbar brand-panel" id="kds-order-search">
+        <label>Find an order<input class="form-input" type="search" name="orderNumber" placeholder="Order number" maxlength="50"></label>
+        <button class="btn btn-secondary" type="submit">Search orders</button>
+        <button class="btn btn-secondary" type="reset">Clear search</button>
+      </form>
+
+      <!-- State Machine Stage Filter Tabs -->
+      <div class="brand-actions brand-panel" id="kds-filter-tabs" role="group" aria-label="Filter by order status">
+        <button type="button" class="btn btn-primary btn-sm" data-status="ACTIVE">Active queue</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="PENDING_PAYMENT">Awaiting payment</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="PAID">Paid</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="CONFIRMED">Confirmed</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="PREPARING">Preparing</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="READY">Ready for pickup</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="COMPLETED">Completed</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="CANCELLED">Cancelled</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-status="ALL">All orders</button>
+      </div>
+
+      <!-- KDS Tickets Grid -->
+      <div class="kds-grid" id="kds-cards-grid">
+        <!-- Dynamically rendered order tickets -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Controller (Vanilla ES Module) -->
+  <script type="module" src="../../js/pages/adminOrders.js"></script>
+</body>
+</html>

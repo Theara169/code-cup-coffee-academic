@@ -1,0 +1,256 @@
+/* Code Cup Coffee — CSS Custom Properties & Design System */
+
+:root {
+  /* Color Palette — Default / Light Theme */
+  --color-cream: #FAF7F2;
+  --color-cream-light: #FFFDF9;
+  --color-cream-subtle: #F5EFE6;
+  --color-cream-dark: #EFE8DC;
+  
+  --color-forest: #22391D;
+  --color-forest-hover: #182C15;
+  --color-forest-active: #132210;
+  --color-forest-light: #EBF2EB;
+  --color-forest-subtle: #D8E5D8;
+  --color-forest-text: #22391D;
+  
+  --color-espresso: #1C1917;
+  --color-espresso-soft: #292524;
+  --color-espresso-muted: #57534E;
+  --color-espresso-light: #78716C;
+  --color-espresso-subtle: #A8A29E;
+
+  --color-gold: #D4A373;
+  --color-gold-light: #FAEDCD;
+  --color-gold-hover: #C59362;
+  --color-amber: #E09F3E;
+  
+  --color-border: #DFD8CD;
+  --color-border-light: #EDE6DC;
+  --color-border-dark: #C9BFB2;
+
+  --color-white: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-card-bg: #FFFFFF;
+  --color-header-bg: rgba(250, 247, 242, 0.95);
+  --color-overlay-bg: rgba(0, 0, 0, 0.45);
+  
+  --color-success: #16A34A;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #D97706;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-bg: #DBEAFE;
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Sizes */
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-hero: 3.375rem; /* 54px */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Border Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-2xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-xs: 0 1px 3px rgba(28, 25, 23, 0.08);
+  --shadow-sm: 0 2px 4px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(28, 25, 23, 0.08), 0 2px 4px -2px rgba(28, 25, 23, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(28, 25, 23, 0.1), 0 4px 6px -4px rgba(28, 25, 23, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(28, 25, 23, 0.12), 0 8px 10px -6px rgba(28, 25, 23, 0.06);
+  --shadow-2xl: 0 25px 50px -12px rgba(28, 25, 23, 0.25);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Max Widths */
+  --container-max: 72rem; /* 1152px */
+}
+
+/* Explicit Light Mode Override */
+[data-theme="light"] {
+  --color-cream: #FAF7F2;
+  --color-cream-light: #FFFDF9;
+  --color-cream-subtle: #F5EFE6;
+  --color-cream-dark: #EFE8DC;
+  --color-forest: #22391D;
+  --color-forest-hover: #182C15;
+  --color-forest-active: #132210;
+  --color-forest-light: #EBF2EB;
+  --color-forest-subtle: #D8E5D8;
+  --color-forest-text: #22391D;
+  --color-espresso: #1C1917;
+  --color-espresso-soft: #292524;
+  --color-espresso-muted: #57534E;
+  --color-espresso-light: #78716C;
+  --color-espresso-subtle: #A8A29E;
+  --color-gold: #D4A373;
+  --color-gold-light: #FAEDCD;
+  --color-gold-hover: #C59362;
+  --color-amber: #E09F3E;
+  --color-border: #DFD8CD;
+  --color-border-light: #EDE6DC;
+  --color-border-dark: #C9BFB2;
+  --color-white: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-card-bg: #FFFFFF;
+  --color-header-bg: rgba(250, 247, 242, 0.95);
+  --color-overlay-bg: rgba(0, 0, 0, 0.45);
+}
+
+/* Dark Mode Palette (Warm Coffee Roastery Espresso Theme) */
+[data-theme="dark"],
+html.dark {
+  --color-cream: #120e0b;
+  --color-cream-light: #1b1612;
+  --color-cream-subtle: #17120e;
+  --color-cream-dark: #241d17;
+
+  --color-forest: #3c7332;
+  --color-forest-hover: #4b8f3e;
+  --color-forest-active: #2b5624;
+  --color-forest-light: #1a2a19;
+  --color-forest-subtle: #243c23;
+  --color-forest-text: #4ade80;
+
+  --color-espresso: #FAF7F2;
+  --color-espresso-soft: #EDE5D8;
+  --color-espresso-muted: #BDB2A5;
+  --color-espresso-light: #8E8376;
+  --color-espresso-subtle: #62584E;
+
+  --color-gold: #E5B282;
+  --color-gold-light: #36291C;
+  --color-gold-hover: #F2C193;
+  --color-amber: #F59E0B;
+
+  --color-border: #2E251E;
+  --color-border-light: #392F26;
+  --color-border-dark: #4A3E33;
+
+  --color-white: #1A1511;
+  --color-surface: #1A1511;
+  --color-card-bg: #1F1914;
+  --color-header-bg: rgba(18, 14, 11, 0.95);
+  --color-overlay-bg: rgba(0, 0, 0, 0.72);
+
+  --color-success: #22C55E;
+  --color-success-bg: #14331C;
+  --color-warning: #F59E0B;
+  --color-warning-bg: #38240D;
+  --color-danger: #EF4444;
+  --color-danger-bg: #381414;
+  --color-info: #3B82F6;
+  --color-info-bg: #132742;
+
+  --shadow-2xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 8px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 30px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+}
+
+/* Automatic System Dark Mode (when user has not explicitly chosen light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-cream: #120e0b;
+    --color-cream-light: #1b1612;
+    --color-cream-subtle: #17120e;
+    --color-cream-dark: #241d17;
+    --color-forest: #3c7332;
+    --color-forest-hover: #4b8f3e;
+    --color-forest-active: #2b5624;
+    --color-forest-light: #1a2a19;
+    --color-forest-subtle: #243c23;
+    --color-forest-text: #4ade80;
+    --color-espresso: #FAF7F2;
+    --color-espresso-soft: #EDE5D8;
+    --color-espresso-muted: #BDB2A5;
+    --color-espresso-light: #8E8376;
+    --color-espresso-subtle: #62584E;
+    --color-gold: #E5B282;
+    --color-gold-light: #36291C;
+    --color-gold-hover: #F2C193;
+    --color-amber: #F59E0B;
+    --color-border: #2E251E;
+    --color-border-light: #392F26;
+    --color-border-dark: #4A3E33;
+    --color-white: #1A1511;
+    --color-surface: #1A1511;
+    --color-card-bg: #1F1914;
+    --color-header-bg: rgba(18, 14, 11, 0.95);
+    --color-overlay-bg: rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* Theme Toggle Button Component */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-espresso);
+  cursor: pointer;
+  box-shadow: var(--shadow-2xs);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-cream-subtle);
+  border-color: var(--color-border-dark);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle-btn svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(20deg) scale(1.08);
+}

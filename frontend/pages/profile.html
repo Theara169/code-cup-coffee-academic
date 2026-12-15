@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(){try{var s=localStorage.getItem('ccc_theme');var t=(s==='light'||s==='dark')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('dark');}catch(e){}})();</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Code Cup Coffee</title>
+  <meta name="description" content="Manage your Code Cup Coffee profile, contact details, and account preferences.">
+  <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/t6wyjwqt/image/upload/v1795715198/727928072_27863637476587619_6952398209945480110_n.jpg">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&amp;display=swap" rel="stylesheet">
+
+  <!-- Design System & Component Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Official Clerk JavaScript Browser SDK -->
+    <script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_ZW5nYWdpbmctZGFuZS00NTguY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"></script>
+  <script async crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/@clerk/ui@latest/dist/ui.browser.js"></script>
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="/css/storefront.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header id="navbar-mount" class="site-header"></header>
+
+  <!-- Main Profile View -->
+  <main class="container" style="padding-top: 2.5rem; padding-bottom: 6rem; max-width: 44rem;">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" style="margin-bottom: 1.5rem;">
+      <a href="../index.html">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">My Account</span>
+    </nav>
+
+    <div id="profile-content-mount">
+      <!-- Injected via JavaScript controller -->
+      <div style="text-align: center; padding: 4rem 1rem;">
+        <div class="skeleton" style="width: 5rem; height: 5rem; border-radius: 50%; margin: 0 auto 1.5rem;"></div>
+        <div class="skeleton" style="width: 14rem; height: 1.5rem; margin: 0 auto 0.75rem;"></div>
+        <div class="skeleton" style="width: 20rem; height: 1rem; margin: 0 auto;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="footer-mount" class="site-footer"></footer>
+
+  <!-- Application Entry Point (Vanilla ES Module) -->
+  <script type="module" src="../js/pages/profile.js"></script>
+</body>
+</html>
