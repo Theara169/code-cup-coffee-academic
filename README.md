@@ -178,7 +178,7 @@ No backend server, database, or `npm install` is required.
 
 ### Step 1: Clone the Repository
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <https://github.com/Theara169/code-cup-coffee-academic.git>
 cd code-cup-coffee
 ```
 
