@@ -284,15 +284,6 @@ Through this project, I aim to gain practical experience in:
 
 ---
 
-## 👨‍💻 Developer
-
-**Theara Keo**
-
-Computer Science Student | Aspiring Software Engineer, Data Scientist & AI Engineer
-
-Cambodia Academy of Digital Technology (CADT)
-
----
 
 ## 📄 Project Information
 
