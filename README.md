@@ -81,8 +81,8 @@ The customer and admin applications must run under the same browser origin to ac
 
 For example:
 
-- `http://localhost:5500/user/`
-- `http://localhost:5500/admin/`
+- `http://localhost:5500/` (Customer Storefront)
+- `http://localhost:5500/pages/admin/dashboard.html` (Admin Portal)
 
 The browser's storage event can be used to synchronize interface updates between tabs.
 
@@ -140,73 +140,78 @@ The browser's storage event can be used to synchronize interface updates between
 The project structure follows the existing application where possible.
 
 ```text
-code-cup-coffee-academic/
+code-cup-coffee/
 │
-├── user/
-│   ├── index.html
-│   ├── css/
-│   ├── js/
-│   └── assets/
-│
-├── admin/
-│   ├── index.html
+├── frontend/
+│   ├── index.html                  # Customer storefront home
+│   ├── pages/
+│   │   ├── products.html           # Menu catalog
+│   │   ├── product-detail.html     # Drink customization
+│   │   ├── cart.html               # Shopping cart
+│   │   ├── checkout.html           # Simulated KHQR checkout
+│   │   ├── orders.html             # Customer order history & tracking
+│   │   ├── profile.html            # Customer profile
+│   │   └── admin/
+│   │       ├── dashboard.html      # Admin overview & analytics
+│   │       ├── products.html       # Admin product management
+│   │       ├── orders.html         # Admin order queue (KDS)
+│   │       └── inventory.html      # Admin ingredient stock
 │   ├── css/
 │   ├── js/
 │   └── assets/
 │
 ├── README.md
+├── AIGENT.md
+├── package.json
 └── .gitignore
 ```
 
-The actual structure may include additional files and folders depending on the existing frontend implementation.
-
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting Started (Step-by-Step for Teammates)
 
-### 1. Clone the Repository
+No backend server, database, or `npm install` is required.
 
+### Prerequisites
+- [Git](https://git-scm.com/)
+- Either [Node.js](https://nodejs.org/) (recommended, for `npx serve`) **or** [Visual Studio Code](https://code.visualstudio.com/) with the **Live Server** extension
+
+### Step 1: Clone the Repository
 ```bash
-git clone YOUR_ACADEMIC_REPOSITORY_URL
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd code-cup-coffee
 ```
 
-### 2. Open the Project
+### Step 2: Run the Frontend Server (Choose Option A or Option B)
 
+> **Important:** The server root **must** be the `frontend/` folder so `/pages/...` and `/css/...` paths work properly.
+
+#### Option A — Using Node.js (Fastest)
 ```bash
-cd code-cup-coffee-academic
+npx serve frontend -l 5500
 ```
 
-Open the project in Visual Studio Code:
+#### Option B — Using VS Code Live Server
+1. Open the **`frontend/`** folder directly in VS Code (`File → Open Folder → select frontend`).
+2. Open `index.html` and click **Go Live** at the bottom-right of VS Code.
 
-```bash
-code .
-```
+### Step 3: Open the App in Your Browser
+Open both URLs in the **same browser window** (same origin so they share `localStorage`):
 
-### 3. Configure Clerk
+- **Customer Storefront:** `http://localhost:5500/`
+- **Customer Menu:** `http://localhost:5500/pages/products.html`
+- **Admin Dashboard:** `http://localhost:5500/pages/admin/dashboard.html`
+- **Admin Products:** `http://localhost:5500/pages/admin/products.html`
+- **Admin Orders:** `http://localhost:5500/pages/admin/orders.html`
 
-Create or use an existing Clerk application.
+> **Note:** Do not mix `localhost:5500` and `127.0.0.1:5500` across tabs, because browsers isolate `localStorage` per origin.
 
-Configure the frontend publishable key in the appropriate JavaScript configuration file.
-
-Never expose your Clerk secret key in frontend code.
-
-### 4. Run the Application
-
-Use the VS Code Live Server extension or another static development server.
-
-Run both interfaces using the same origin.
-
-Example:
-
-```text
-User:
-http://localhost:5500/user/
-
-Admin:
-http://localhost:5500/admin/
-```
-
-Make sure both interfaces use the same protocol, hostname, and port.
+### Step 4: Configure Clerk (If Using Your Own Clerk App)
+The project is pre-configured with a development Clerk Publishable Key in `frontend/js/core/constants.js` and the HTML `<script>` tags. If you want to use your own Clerk account:
+1. Create an application in the [Clerk Dashboard](https://dashboard.clerk.com/).
+2. Update `DEFAULT_CLERK_PUBLISHABLE_KEY` in `frontend/js/core/constants.js` and `data-clerk-publishable-key` in the HTML files with your **Publishable Key** (`pk_test_...`).
+3. **Never** expose your Clerk Secret Key (`sk_test_...`) in frontend code.
+4. For **Admin Access**, either set `{"role": "admin"}` in the user's Clerk **Public metadata** or add the admin email to `ADMIN_EMAILS` in `frontend/js/services/authService.js`.
 
 ---
 
